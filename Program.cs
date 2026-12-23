@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using ScamDetector_JuliaMuscat_ADS6._3A.Data;
+using ScamDetector_JuliaMuscat_ADS6._3A.Repositories;
+
+
 namespace ScamDetector_JuliaMuscat_ADS6._3A
 {
     public class Program
@@ -8,6 +13,17 @@ namespace ScamDetector_JuliaMuscat_ADS6._3A
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<ScamCheckDbContext>(
+                options => options.UseSqlServer(
+                    builder.Configuration.GetConnectionString("ScamCheckerDbConnectionString")));
+
+
+            // Inject IScreenshotCheckRepository into the services of our application
+            builder.Services.AddScoped<IScreenshotCheckRepository, ScreenshotCheckRepository>();
+            // Inject IImageRepository into the services of our application
+            builder.Services.AddScoped<IImageRepository, CloudinaryImageRepository>();
+
+
 
             var app = builder.Build();
 

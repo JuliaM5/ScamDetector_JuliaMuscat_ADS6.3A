@@ -1,8 +1,82 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Check a screenshot";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Welcome! Is this a Scam?</h1>
+    <p>Upload a screenshot of a suspicious email or message</p>
 </div>
+
+<div class="mb-3">
+    <label class="form-label" for="ScreenshotUpload">Screenshot (JPG or PNG, up to 5 MB)</label>
+        <input class="form-control" type="file" id="ScreenshotUpload" accept=".jpg,.jpeg,.png" />
+ </div>
+
+    <div class="mb-3">
+        <img id="ScreenshotDisplay" src="" alt="Your screenshot" class="d-none" style="max-width: 300px;" />
+    </div>
+
+    <button class="btn btn-dark" type="button" id="CheckButton">Check it</button>
+
+    <p id="ErrorMessage" class="text-danger mt-3"></p>
+
+    <div id="Result" class="mt-3 d-none">
+        <h2 id="Verdict"></h2>
+        <p id="Feedback"></p>
+    </div>
+
+    @section Scripts {
+        <script>
+            const upload = document.getElementById("ScreenshotUpload");
+            const display = document.getElementById("ScreenshotDisplay");
+            const button = document.getElementById("CheckButton");
+            const errorMessage = document.getElementById("ErrorMessage");
+            const resultBox = document.getElementById("Result");
+
+            // Show a preview when a file is chosen
+            function showPreview() {
+                errorMessage.textContent = "";
+                resultBox.classList.add("d-none");
+                if (upload.files.length > 0) {
+                    display.src = URL.createObjectURL(upload.files[0]);
+                    display.classList.remove("d-none");
+                } else {
+                    display.classList.add("d-none");
+                }
+            }
+
+            // Send the screenshot to the API
+            function checkScreenshot() {
+                errorMessage.textContent = "";
+                resultBox.classList.add("d-none");
+                button.disabled = true;
+                button.textContent = "Checking...";
+
+                let data = new FormData();
+                if (upload.files.length > 0)
+                    data.append('file', upload.files[0]);
+
+                fetch('/api/analyse', {
+                    method: 'POST',
+                    body: data
+                }).then(response => response.json())
+                .then(result => {
+                    if (result.verdict) {
+                        document.getElementById("Verdict").textContent = result.verdict;
+                        document.getElementById("Feedback").textContent = result.feedback;
+                        resultBox.classList.remove("d-none");
+                    } else {
+                        errorMessage.textContent = result.error || "Something went wrong. Please try again.";
+                    }
+                }).catch(() => {
+                    errorMessage.textContent = "Something went wrong. Please try again.";
+                }).finally(() => {
+                    button.disabled = false;
+                    button.textContent = "Check it";
+                });
+            }
+
+            upload.addEventListener('change', showPreview);
+            button.addEventListener('click', checkScreenshot);
+        </script>
+    }
