@@ -1,0 +1,37 @@
+﻿@model IEnumerable<ScamChecker_JuliaMuscat_ADS6._3A.Models.Domain.ScreenshotCheck>
+@{
+    ViewData["Title"] = "My history";
+}
+
+<h1>My history</h1>
+
+@if (!Model.Any())
+{
+    <p>You haven't checked any screenshots yet.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Screenshot</th>
+                <th>Date</th>
+                <th>Verdict</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var check in Model)
+            {
+                // Cloudinary transformation: a cropped 100 x 100 thumbnail
+                var thumbnail = check.ImageUrl.Replace("/upload/", "/upload/c_fill,w_100,h_100/");
+                <tr>
+                    <td><img src="@thumbnail" alt="Screenshot" /></td>
+                    <td>@check.CreatedAt.ToString("d MMM yyyy")</td>
+                    <td>@check.Verdict</td>
+                    <td><a asp-controller="History" asp-action="Details" asp-route-id="@check.Id">View result</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

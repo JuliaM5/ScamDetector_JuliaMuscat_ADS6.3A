@@ -1,7 +1,7 @@
 ﻿using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
 
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Repositories
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Repositories
 {
     public class CloudinaryImageRepository:IImageRepository
     {
@@ -26,11 +26,18 @@ namespace ScamDetector_JuliaMuscat_ADS6._3A.Repositories
                 DisplayName = file.FileName
             };
 
-            var uploadResult = client.Upload(uploadParams);
-            if (uploadResult != null && uploadResult.StatusCode == System.Net.HttpStatusCode.OK)
-                return uploadResult;
-            else
+            try
+            {
+                var uploadResult = client.Upload(uploadParams);
+                if (uploadResult != null && uploadResult.StatusCode == System.Net.HttpStatusCode.OK)
+                    return uploadResult;
+                else
+                    return null;
+            }
+            catch (Exception)
+            {
                 return null;
+            }
         }
     }
 }

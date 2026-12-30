@@ -1,6 +1,6 @@
 ﻿using CloudinaryDotNet.Actions;
 
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Repositories
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Repositories
 {
     public interface IImageRepository
     {

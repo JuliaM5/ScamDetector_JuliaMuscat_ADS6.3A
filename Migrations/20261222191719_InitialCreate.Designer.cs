@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using ScamDetector_JuliaMuscat_ADS6._3A.Data;
+using ScamChecker_JuliaMuscat_ADS6._3A.Data;
 
 #nullable disable
 
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Migrations
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Migrations
 {
     [DbContext(typeof(ScamCheckDbContext))]
     [Migration("20261222191719_InitialCreate")]
@@ -25,7 +25,7 @@ namespace ScamDetector_JuliaMuscat_ADS6._3A.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ScamDetector_JuliaMuscat_ADS6._3A.Models.Domain.ScreenshotCheck", b =>
+            modelBuilder.Entity("ScamChecker_JuliaMuscat_ADS6._3A.Models.Domain.ScreenshotCheck", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()

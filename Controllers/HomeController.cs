@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using ScamDetector_JuliaMuscat_ADS6._3A.Models;
+using ScamChecker_JuliaMuscat_ADS6._3A.Models;
 using System.Diagnostics;
 
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Controllers
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Controllers
 {
+    [Authorize]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -18,11 +20,13 @@ namespace ScamDetector_JuliaMuscat_ADS6._3A.Controllers
             return View();
         }
 
+        [AllowAnonymous]
         public IActionResult Privacy()
         {
             return View();
         }
 
+        [AllowAnonymous]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

@@ -1,7 +1,7 @@
-﻿using ScamDetector_JuliaMuscat_ADS6._3A.Data;
-using ScamDetector_JuliaMuscat_ADS6._3A.Models.Domain;
+﻿using ScamChecker_JuliaMuscat_ADS6._3A.Data;
+using ScamChecker_JuliaMuscat_ADS6._3A.Models.Domain;
 
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Repositories
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Repositories
 {
     public class ScreenshotCheckRepository : IScreenshotCheckRepository
     {

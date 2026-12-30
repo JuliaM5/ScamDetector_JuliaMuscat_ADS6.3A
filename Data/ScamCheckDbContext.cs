@@ -1,9 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
-using ScamDetector_JuliaMuscat_ADS6._3A.Models.Domain;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using ScamChecker_JuliaMuscat_ADS6._3A.Models.Domain;
 
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Data
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Data
 {
-    public class ScamCheckDbContext : DbContext
+    public class ScamCheckDbContext : IdentityDbContext
     {
         public ScamCheckDbContext(DbContextOptions options) : base(options)
         { }

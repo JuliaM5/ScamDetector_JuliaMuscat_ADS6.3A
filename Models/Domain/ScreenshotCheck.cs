@@ -1,5 +1,5 @@
 ﻿
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Models.Domain
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Models.Domain
 {
     public class ScreenshotCheck
     {

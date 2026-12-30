@@ -1,20 +1,24 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using ScamDetector_JuliaMuscat_ADS6._3A.Models.Domain;
-using ScamDetector_JuliaMuscat_ADS6._3A.Repositories;
-using System.Net;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using ScamChecker_JuliaMuscat_ADS6._3A.Models.Domain;
+using ScamChecker_JuliaMuscat_ADS6._3A.Repositories;
+using System.Security.Claims;
 
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Controllers
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class AnalyseController : ControllerBase
     {
         IImageRepository imageRepository;
         IScreenshotCheckRepository screenshotCheckRepository;
-        public AnalyseController(IImageRepository imageRepository, IScreenshotCheckRepository screenshotCheckRepository)
+        IFeedbackRepository feedbackRepository;
+        public AnalyseController(IImageRepository imageRepository, IScreenshotCheckRepository screenshotCheckRepository, IFeedbackRepository feedbackRepository)
         {
             this.imageRepository = imageRepository;
             this.screenshotCheckRepository = screenshotCheckRepository;
+            this.feedbackRepository = feedbackRepository;
         }
 
         [HttpPost]
@@ -33,21 +37,24 @@ namespace ScamDetector_JuliaMuscat_ADS6._3A.Controllers
             if (extension != ".jpg" && extension != ".jpeg" && extension != ".png")
                 return BadRequest(new { error = "Only JPG and PNG images are allowed." });
 
-          
+
             // 2. Upload the image to Cloudinary
+            var aiResult = feedbackRepository.Analyse(file);
+            if (aiResult == null)
+                return StatusCode(503, new { error = "The AI is unavailable. Please try again later." });
+
             var uploadResult = imageRepository.Upload(file);
             if (uploadResult == null)
-                return Problem("Something went wrong!", null, (int)HttpStatusCode.InternalServerError);
-
+                return StatusCode(503, new { error = "Cloudinary is unavailable. Please try again later." });
             // 3. Create the record
             var screenshotCheck = new ScreenshotCheck
             {
-                UserId = "test-user",              // replaced when login is added
+                UserId = User.FindFirstValue(ClaimTypes.NameIdentifier)!,    // the signed-in user
                 CreatedAt = DateTime.Now,
                 ImagePublicId = uploadResult.PublicId,
                 ImageUrl = uploadResult.SecureUrl.ToString(),
-                Verdict = "Pending",               // replaced by the AI later
-                Feedback = "No feedback yet"       // replaced by the AI later
+                Verdict = aiResult.Value.Verdict,               
+                Feedback = aiResult.Value.Feedback     
             };
 
             // 4. Save it and send it back

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Migrations
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

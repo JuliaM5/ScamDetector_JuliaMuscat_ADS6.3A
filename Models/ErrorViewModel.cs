@@ -1,4 +1,4 @@
-namespace ScamDetector_JuliaMuscat_ADS6._3A.Models
+namespace ScamChecker_JuliaMuscat_ADS6._3A.Models
 {
     public class ErrorViewModel
     {

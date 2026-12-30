@@ -4,7 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>ScamDetector_JuliaMuscat_ADS6._3A</RootNamespace>
+    <RootNamespace>ScamChecker_JuliaMuscat_ADS6._3A</RootNamespace>
     <UserSecretsId>e3d364d3-7715-4f23-946e-fb97b61209ce</UserSecretsId>
   </PropertyGroup>
 
